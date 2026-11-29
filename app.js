@@ -27,9 +27,9 @@ function draw(){const limits=constrainedCopLimits(partAt(3,posture),base.x,mPerU
  momentLabel(kneeArrow,result,false,w,h);momentLabel(hipArrow,hipResult,true,w,h);
  ctx.font='16px system-ui';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#193047';ctx.fillText('膝関節',kx+14,ky);ctx.textAlign='right';ctx.fillStyle='#9154aa';ctx.fillText('股関節',hx-14,hy);ctx.textBaseline='alphabetic';
 
- $('hipFormula').textContent=`股：${force} N × ${(hipResult.arm*100).toFixed(1)} cm ÷ 100 ＝ ${hipResult.moment.toFixed(1)} N·m`;
+ $('hipFormula').textContent=`股：${force} N × ${hipResult.arm.toFixed(2)} m ≈ ${hipResult.moment.toFixed(1)} N·m`;
  ctx.fillStyle='#dd8b23';ctx.beginPath();ctx.arc(cx,ground,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ae6b1c';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText('COP',cx,ground+29);
- $('postureValue').textContent=posture===0?'立位':posture===1?'しゃがみ込み':Math.round(posture*100)+'%';$('copValue').textContent=(cop>0?'+':'')+cop.toFixed(1)+' cm';$('formula').textContent=`膝：${force} N × ${(result.arm*100).toFixed(1)} cm ÷ 100 ＝ ${result.moment.toFixed(1)} N·m`;canvas.setAttribute('aria-label',`膝のレバーアーム${(result.arm*100).toFixed(1)} cm、膝関節モーメント${result.moment.toFixed(1)} N·m、股関節のレバーアーム${(hipResult.arm*100).toFixed(1)} cm、股関節モーメント${hipResult.moment.toFixed(1)} N·m`);
+ $('postureValue').textContent=posture===0?'立位':posture===1?'しゃがみ込み':Math.round(posture*100)+'%';$('copValue').textContent=(cop>0?'+':'')+cop.toFixed(1)+' cm';$('formula').textContent=`膝：${force} N × ${result.arm.toFixed(2)} m ≈ ${result.moment.toFixed(1)} N·m`;canvas.setAttribute('aria-label',`膝のレバーアーム${(result.arm*100).toFixed(1)} cm、膝関節モーメント${result.moment.toFixed(1)} N·m、股関節のレバーアーム${(hipResult.arm*100).toFixed(1)} cm、股関節モーメント${hipResult.moment.toFixed(1)} N·m`);
 }
 $('force').oninput=()=>{force=$('force').valueAsNumber;$('forceValue').textContent=force+' N';draw();};
 $('posture').oninput=()=>{posture=$('posture').valueAsNumber;draw();};$('cop').oninput=()=>{cop=$('cop').valueAsNumber;draw();};for(const[id,p]of [['stand',0],['half',.5],['squat',1]])$(id).onclick=()=>{posture=p;$('posture').value=p;draw();};$('reset').onclick=()=>{posture=cop=0;force=FORCE;$('force').value=force;$('forceValue').textContent=force+' N';$('posture').value=$('cop').value=0;draw();};
