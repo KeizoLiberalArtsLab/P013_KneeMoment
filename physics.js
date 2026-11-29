@@ -1,5 +1,5 @@
 export const FORCE=600;
-export function moment(kneeX,copX){if(![kneeX,copX].every(Number.isFinite))throw Error('位置が不正です');const signedArm=kneeX-copX;return{arm:Math.abs(signedArm),moment:FORCE*Math.abs(signedArm),signedMoment:FORCE*signedArm,direction:Math.abs(signedArm)<1e-8?'なし':signedArm>0?'伸展':'屈曲'};}
+export function moment(kneeX,copX,joint='knee'){if(![kneeX,copX].every(Number.isFinite))throw Error('位置が不正です');const signedArm=kneeX-copX;return{arm:Math.abs(signedArm),moment:FORCE*Math.abs(signedArm),signedMoment:FORCE*signedArm,direction:Math.abs(signedArm)<1e-8?'なし':(signedArm>0)===(joint!=='hip')?'伸展':'屈曲'};}
 
 // Exact horizontal silhouette bounds from the foot SVG cubic curves.
 export function copLimits(foot,origin,mPerUnit){return{min:(foot.x+foot.w*.06070110490792915-origin)*mPerUnit*100,max:(foot.x+foot.w*.9649400725316626-origin)*mPerUnit*100};}
