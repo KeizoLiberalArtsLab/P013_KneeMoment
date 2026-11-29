@@ -25,7 +25,7 @@ function draw(){const limits=constrainedCopLimits(partAt(3,posture),base.x,mPerU
  ctx.fillStyle='#9154aa';ctx.beginPath();ctx.arc(hx,hy,5,0,Math.PI*2);ctx.fill();ctx.font='16px system-ui';
  const hipArrow=arrow(Math.min(hx,cx),hy,hipResult,true,w,h);
  momentLabel(kneeArrow,result,false,w,h);momentLabel(hipArrow,hipResult,true,w,h);
- ctx.font='16px system-ui';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#193047';ctx.fillText('膝関節中心',kx+14,ky);ctx.textAlign='right';ctx.fillStyle='#9154aa';ctx.fillText('股関節中心',hx-14,hy);ctx.textBaseline='alphabetic';
+ ctx.font='16px system-ui';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#193047';ctx.fillText('膝関節',kx+14,ky);ctx.textAlign='right';ctx.fillStyle='#9154aa';ctx.fillText('股関節',hx-14,hy);ctx.textBaseline='alphabetic';
 
  $('hipFormula').textContent=`股：${force} N × ${(hipResult.arm*100).toFixed(1)} cm ÷ 100 ＝ ${hipResult.moment.toFixed(1)} N·m`;
  ctx.fillStyle='#dd8b23';ctx.beginPath();ctx.arc(cx,ground,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ae6b1c';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText('COP',cx,ground+29);
