@@ -13,3 +13,5 @@ const foot=poses[2][3],scale=.26/foot.w,footRange=copLimits(foot,0,scale);
 for(const [hip,knee] of [[-.25,.11],[-.03,.04],[0,0]]){const limits=constrainedCopLimits(foot,0,scale,hip,knee);assert.ok(limits.min>=footRange.min-1e-10);assert.ok(limits.max<=footRange.max+1e-10);assert.ok(limits.min>=Math.min(hip,knee)*100-1e-10);assert.ok(limits.max<=Math.max(hip,knee)*100+1e-10);for(const v of [-100,0,100])assert.ok(clampCop(v,limits)>=limits.min&&clampCop(v,limits)<=limits.max);}
 assert.equal(constrainedCopLimits(foot,0,scale,-.25,.11).max,11);
 console.log('Combined foot and joint COP constraints passed.');
+
+assert.equal(moment(.1,0,'knee',300).moment,30);assert.equal(moment(.1,0,'hip',1000).moment,100);assert.equal(moment(.1,0,'knee',0).moment,0);assert.throws(()=>moment(.1,0,'knee',-1));console.log('Adjustable force scales hip and knee moments correctly.');
