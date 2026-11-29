@@ -6,3 +6,9 @@ export function copLimits(foot,origin,mPerUnit){return{min:(foot.x+foot.w*.06070
 export const clampCop=(value,limits)=>Math.max(limits.min,Math.min(limits.max,value));
 
 export function stanceCopLimits(foot,origin,mPerUnit,kneeX){const limits=copLimits(foot,origin,mPerUnit);return{min:limits.min,max:Math.max(limits.min,Math.min(limits.max,kneeX*100))};}
+
+export function jointCopLimits(hipX,kneeX){return{min:Math.min(hipX,kneeX)*100,max:Math.max(hipX,kneeX)*100};}
+
+// Intersect the foot contact bounds with the interval between joint centers.
+// If the intervals do not overlap, keep COP at the nearest foot boundary.
+export function constrainedCopLimits(foot,origin,mPerUnit,hipX,kneeX){const footRange=copLimits(foot,origin,mPerUnit),jointRange=jointCopLimits(hipX,kneeX),min=Math.max(footRange.min,jointRange.min),max=Math.min(footRange.max,jointRange.max);if(min<=max)return{min,max};const nearest=clampCop((jointRange.min+jointRange.max)/2,footRange);return{min:nearest,max:nearest};}
