@@ -1,4 +1,4 @@
-import{FORCE,moment,clampCop,constrainedCopLimits}from'./physics.js';
+import{FORCE,moment,clampCop,constrainedCopLimits}from'./physics.js?v=20261130-1';
 const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d'),poses=await(await fetch('./poses.json?v=2')).json(),images=await Promise.all([1,2,3,4].map(i=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=`assets/part${i}.svg`;})));let posture=0,cop=0,force=FORCE,dragging=false;
 function partAt(index,p){const k=p<.5?0:1,f=p<.5?p*2:(p-.5)*2,a=poses[k][index],b=poses[k+1][index],out={};for(const key of ['x','y','w','h'])out[key]=a[key]+(b[key]-a[key])*f;let delta=((b.rot-a.rot+540)%360)-180;out.rot=a.rot+delta*f;return out;}
 function joint(p){const s=partAt(2,p),a=s.rot*Math.PI/180,x=s.w*(.72-.5),y=s.h*(.30-.5);return{x:s.x+s.w/2+x*Math.cos(a)-y*Math.sin(a),y:s.y+s.h/2+x*Math.sin(a)+y*Math.cos(a)-.12};}

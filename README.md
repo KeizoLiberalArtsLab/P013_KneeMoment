@@ -1,6 +1,6 @@
 # P013 姿勢と膝・股関節モーメントラボ
 
-**[公開アプリを開く](https://keizoliberalartslab.github.io/P013_KneeMoment/)**
+**[公開アプリを開く](https://keizoliberalartslab.github.io/P013_KneeMoment/?v=20261130-1)**
 
 姿勢（立位〜しゃがみ込み）とCOPを変更し、床反力の作用線と膝・股関節中心それぞれの水平距離からモーメントを求めます。
 
