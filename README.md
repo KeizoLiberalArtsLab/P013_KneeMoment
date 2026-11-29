@@ -1,5 +1,7 @@
 # P013 姿勢と膝関節モーメントラボ
 
+**[公開アプリを開く](https://keizoliberalartslab.github.io/P013_KneeMoment/)**
+
 姿勢（立位〜しゃがみ込み）とCOPを変更し、床反力の作用線と膝中心の水平距離からモーメントを求めます。
 
 - 床反力は600 N、鉛直、固定。
@@ -15,7 +17,3 @@
 起動：`python3 -m http.server 8796` → http://localhost:8796/
 
 検証：`node test.mjs`
-
-## 配布用URL
-
-https://keizoliberalartslab.github.io/P013_KneeMoment/
