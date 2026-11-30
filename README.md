@@ -2,7 +2,7 @@
 
 ## 公開用URL
 
-**[アプリを開く](https://keizoliberalartslab.github.io/P013_KneeMoment/?v=20261130-1)**
+**[アプリを開く](https://keizoliberalartslab.github.io/P013_KneeMoment/)**
 
 PC・スマートフォンのブラウザで利用できます。
 
