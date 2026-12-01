@@ -3,3 +3,5 @@
 .knee-cards{margin-top:12px}.hip{color:#9154aa}.hip-formula{color:#9154aa;background:#f8f1fb;margin-top:0}
 
 .knee-formula{margin-top:8px}
+
+#autoPosture{background:#168a77;color:white;border-color:#168a77;font-weight:700}#autoPosture:hover{background:#117260}#autoPosture[aria-pressed="true"]{background:#416775;border-color:#416775}@media(max-width:760px){.settings #autoPosture{width:100%;margin-right:0}}
